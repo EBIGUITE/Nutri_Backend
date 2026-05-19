@@ -1,0 +1,514 @@
+[
+  {
+    "model": "aliments.ingredient",
+    "pk": 1,
+    "fields": {
+      "nom": "Feuilles de ndolé",
+      "calories": 30,
+      "proteines": 3.5,
+      "glucides": 2.0,
+      "lipides": 0.5
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 2,
+    "fields": {
+      "nom": "Arachides décortiquées",
+      "calories": 590,
+      "proteines": 26.0,
+      "glucides": 8.0,
+      "lipides": 50.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 3,
+    "fields": {
+      "nom": "Huile de palme",
+      "nom_alternatif": "Palm oil",
+      "calories": 900,
+      "proteines": 0.0,
+      "glucides": 0.0,
+      "lipides": 100.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 4,
+    "fields": {
+      "nom": "Crevettes",
+      "calories": 295,
+      "proteines": 60.0,
+      "glucides": 2.0,
+      "lipides": 3.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 5,
+    "fields": {
+      "nom": "Viande de bœuf",
+      "calories": 250,
+      "proteines": 26.0,
+      "glucides": 0.0,
+      "lipides": 16.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 7,
+    "fields": {
+      "nom": "Feuilles d'eru",
+      "calories": 45,
+      "proteines": 4.0,
+      "glucides": 3.0,
+      "lipides": 1.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 8,
+    "fields": {
+      "nom": "Waterleaf",
+      "calories": 22,
+      "proteines": 2.5,
+      "glucides": 2.0,
+      "lipides": 0.3
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 9,
+    "fields": {
+      "nom": "Maïs concassé",
+      "calories": 365,
+      "proteines": 9.4,
+      "glucides": 74.0,
+      "lipides": 3.9
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 10,
+    "fields": {
+      "nom": "Haricots rouges",
+      "calories": 127,
+      "proteines": 8.7,
+      "glucides": 22.0,
+      "lipides": 0.5
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 11,
+    "fields": {
+      "nom": "Plantain mûr",
+      "calories": 122,
+      "proteines": 1.3,
+      "glucides": 28.0,
+      "lipides": 0.4
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 12,
+    "fields": {
+      "nom": "Plantain vert",
+      "calories": 116,
+      "proteines": 1.5,
+      "glucides": 27.0,
+      "lipides": 0.3
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 13,
+    "fields": {
+      "nom": "Œuf de poule",
+      "calories": 155,
+      "proteines": 13.0,
+      "glucides": 1.1,
+      "lipides": 11.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 14,
+    "fields": {
+      "nom": "Manioc",
+      "calories": 160,
+      "proteines": 1.4,
+      "glucides": 38.0,
+      "lipides": 0.3
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 15,
+    "fields": {
+      "nom": "Poisson fumé",
+      "calories": 185,
+      "proteines": 28.0,
+      "glucides": 0.0,
+      "lipides": 8.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 16,
+    "fields": {
+      "nom": "Farine de mil",
+      "calories": 378,
+      "proteines": 11.0,
+      "glucides": 73.0,
+      "lipides": 4.2
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 17,
+    "fields": {
+      "nom": "Haricots blancs",
+      "calories": 127,
+      "proteines": 8.7,
+      "glucides": 22.0,
+      "lipides": 0.5
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 18,
+    "fields": {
+      "nom": "Gombo",
+      "calories": 33,
+      "proteines": 1.9,
+      "glucides": 7.0,
+      "lipides": 0.2
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 21,
+    "fields": {
+      "nom": "Riz blanc cuit",
+      "calories": 130,
+      "proteines": 2.7,
+      "glucides": 28.0,
+      "lipides": 0.3
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 22,
+    "fields": {
+      "nom": "Poulet",
+      "calories": 239,
+      "proteines": 27.0,
+      "glucides": 0.0,
+      "lipides": 14.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 23,
+    "fields": {
+      "nom": "Huile végétale",
+      "calories": 884,
+      "proteines": 0.0,
+      "glucides": 0.0,
+      "lipides": 100.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 24,
+    "fields": {
+      "nom": "Feuilles de manioc",
+      "calories": 43,
+      "proteines": 5.0,
+      "glucides": 3.0,
+      "lipides": 1.0
+    }
+  },
+  {
+    "model": "aliments.ingredient",
+    "pk": 25,
+    "fields": {
+      "nom": "Noix de palme",
+      "calories": 450,
+      "proteines": 2.5,
+      "glucides": 10.0,
+      "lipides": 44.0
+    }
+  },
+
+  {
+    "model": "aliments.recettelocale",
+    "pk": 1,
+    "fields": {
+      "nom": "Ndolé",
+      "categorie": "plat_principal",
+      "portion_standard": 300,
+      "calories_par_100g": 0,
+      "proteines_par_100g": 0,
+      "glucides_par_100g": 0,
+      "lipides_par_100g": 0,
+      "bon_pour_diabete": true,
+      "bon_pour_hypertension": false,
+      "bon_pour_obesite": false,
+      "conseil_medical": "Riche en protéines et lipides. Consommer en portions modérées.",
+      "conseil_diabete": "Index glycémique bas. Convient aux diabétiques en portion de 200-250g.",
+      "conseil_hypertension": "Attention au sel ajouté. Réduire la quantité de crevettes séchées.",
+      "conseil_obesite": "Calorique à cause des arachides. Limiter à 150-200g par repas."
+    }
+  },
+  {
+    "model": "aliments.recettelocale",
+    "pk": 2,
+    "fields": {
+      "nom": "Eru",
+      "categorie": "plat_principal",
+      "portion_standard": 250,
+      "calories_par_100g": 0,
+      "proteines_par_100g": 0,
+      "glucides_par_100g": 0,
+      "lipides_par_100g": 0,
+      "bon_pour_diabete": true,
+      "bon_pour_hypertension": true,
+      "bon_pour_obesite": true,
+      "conseil_medical": "Excellente source de fibres et vitamines. Recommandé pour tous.",
+      "conseil_diabete": "Très bon pour les diabétiques. Les fibres ralentissent l'absorption du sucre.",
+      "conseil_hypertension": "Naturellement pauvre en sodium. Éviter d'ajouter trop de sel.",
+      "conseil_obesite": "Peu calorique et très rassasiant grâce aux fibres."
+    }
+  },
+  {
+    "model": "aliments.recettelocale",
+    "pk": 3,
+    "fields": {
+      "nom": "Sanga",
+      "categorie": "plat_principal",
+      "portion_standard": 300,
+      "calories_par_100g": 0,
+      "proteines_par_100g": 0,
+      "glucides_par_100g": 0,
+      "lipides_par_100g": 0,
+      "bon_pour_diabete": false,
+      "bon_pour_hypertension": true,
+      "bon_pour_obesite": false,
+      "conseil_medical": "Riche en glucides complexes et protéines végétales.",
+      "conseil_diabete": "Riche en glucides. Limiter à 150g et accompagner de légumes verts.",
+      "conseil_hypertension": "Bon choix naturellement pauvre en sodium.",
+      "conseil_obesite": "Calorique. Portion maximale recommandée : 200g."
+    }
+  },
+  {
+    "model": "aliments.recettelocale",
+    "pk": 4,
+    "fields": {
+      "nom": "Bouillie de mil",
+      "categorie": "boisson",
+      "portion_standard": 250,
+      "calories_par_100g": 0,
+      "proteines_par_100g": 0,
+      "glucides_par_100g": 0,
+      "lipides_par_100g": 0,
+      "bon_pour_diabete": false,
+      "bon_pour_hypertension": true,
+      "bon_pour_obesite": false,
+      "conseil_medical": "Source d'énergie importante. Consommer le matin de préférence.",
+      "conseil_diabete": "Index glycémique modéré à élevé. Limiter à 150ml sans sucre ajouté.",
+      "conseil_hypertension": "Sans sel naturellement. Bon choix pour les hypertendus.",
+      "conseil_obesite": "Éviter d'ajouter du sucre. Portion maximale : 200ml."
+    }
+  },
+  {
+    "model": "aliments.recettelocale",
+    "pk": 5,
+    "fields": {
+      "nom": "Mbanga soup",
+      "categorie": "sauce",
+      "description": "Soupe riche à base de noix de palme avec viande ou poisson",
+      "portion_standard": 250,
+      "calories_par_100g": 0,
+      "proteines_par_100g": 0,
+      "glucides_par_100g": 0,
+      "lipides_par_100g": 0,
+      "bon_pour_diabete": true,
+      "bon_pour_hypertension": false,
+      "bon_pour_obesite": false,
+      "conseil_medical": "Très riche en lipides. Consommer occasionnellement.",
+      "conseil_diabete": "Pauvre en glucides. Convient aux diabétiques en petite portion.",
+      "conseil_hypertension": "Très riche en graisses saturées. Déconseillé aux hypertendus.",
+      "conseil_obesite": "Très calorique. Portion maximale : 100-150g."
+    }
+  },
+  {
+    "model": "aliments.recettelocale",
+    "pk": 6,
+    "fields": {
+      "nom": "Sauce gombo",
+      "categorie": "sauce",
+      "description": "Sauce à base de gombo, tomate et viande ou poisson",
+      "portion_standard": 200,
+      "calories_par_100g": 0,
+      "proteines_par_100g": 0,
+      "glucides_par_100g": 0,
+      "lipides_par_100g": 0,
+      "bon_pour_diabete": true,
+      "bon_pour_hypertension": true,
+      "bon_pour_obesite": true,
+      "conseil_medical": "Légère et nutritive. Recommandée pour tous les patients.",
+      "conseil_diabete": "Excellent choix. Le gombo aide à réguler la glycémie.",
+      "conseil_hypertension": "Naturellement pauvre en sodium. Très bon choix.",
+      "conseil_obesite": "Peu calorique et rassasiante. Idéale pour les régimes."
+    }
+  },
+  {
+    "model": "aliments.recettelocale",
+    "pk": 7,
+    "fields": {
+      "nom": "Feuilles de manioc",
+      "categorie": "plat_principal",
+      "portion_standard": 250,
+      "calories_par_100g": 0,
+      "proteines_par_100g": 0,
+      "glucides_par_100g": 0,
+      "lipides_par_100g": 0,
+      "bon_pour_diabete": true,
+      "bon_pour_hypertension": true,
+      "bon_pour_obesite": true,
+      "conseil_medical": "Riche en protéines végétales et vitamines. Très nutritif.",
+      "conseil_diabete": "Index glycémique bas. Excellent choix pour les diabétiques.",
+      "conseil_hypertension": "Bon choix. Éviter d'ajouter trop de sel.",
+      "conseil_obesite": "Peu calorique et très nourrissant. Recommandé."
+    }
+  },
+
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 1,
+    "fields": {"recette": 1, "ingredient": 1, "quantite_grammes": 200, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 2,
+    "fields": {"recette": 1, "ingredient": 2, "quantite_grammes": 100, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 3,
+    "fields": {"recette": 1, "ingredient": 3, "quantite_grammes": 30,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 4,
+    "fields": {"recette": 1, "ingredient": 4, "quantite_grammes": 50,  "optionnel": true}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 5,
+    "fields": {"recette": 1, "ingredient": 5, "quantite_grammes": 150, "optionnel": true}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 6,
+    "fields": {"recette": 1, "ingredient": 6, "quantite_grammes": 80,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 7,
+    "fields": {"recette": 2, "ingredient": 7, "quantite_grammes": 200, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 8,
+    "fields": {"recette": 2, "ingredient": 8, "quantite_grammes": 150, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 9,
+    "fields": {"recette": 2, "ingredient": 3, "quantite_grammes": 40,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 10,
+    "fields": {"recette": 2, "ingredient": 15, "quantite_grammes": 80, "optionnel": true}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 11,
+    "fields": {"recette": 3, "ingredient": 9,  "quantite_grammes": 200, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 12,
+    "fields": {"recette": 3, "ingredient": 10, "quantite_grammes": 100, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 13,
+    "fields": {"recette": 3, "ingredient": 3,  "quantite_grammes": 20,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 14,
+    "fields": {"recette": 3, "ingredient": 6,  "quantite_grammes": 50,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 15,
+    "fields": {"recette": 4, "ingredient": 16, "quantite_grammes": 80,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 16,
+    "fields": {"recette": 5, "ingredient": 25, "quantite_grammes": 300, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 17,
+    "fields": {"recette": 5, "ingredient": 5,  "quantite_grammes": 150, "optionnel": true}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 18,
+    "fields": {"recette": 5, "ingredient": 6,  "quantite_grammes": 60,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 19,
+    "fields": {"recette": 6, "ingredient": 18, "quantite_grammes": 200, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 20,
+    "fields": {"recette": 6, "ingredient": 19, "quantite_grammes": 100, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 21,
+    "fields": {"recette": 6, "ingredient": 3,  "quantite_grammes": 20,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 22,
+    "fields": {"recette": 6, "ingredient": 15, "quantite_grammes": 80,  "optionnel": true}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 23,
+    "fields": {"recette": 7, "ingredient": 24, "quantite_grammes": 250, "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 24,
+    "fields": {"recette": 7, "ingredient": 3,  "quantite_grammes": 30,  "optionnel": false}
+  },
+  {
+    "model": "aliments.ingredientrecette",
+    "pk": 25,
+    "fields": {"recette": 7, "ingredient": 15, "quantite_grammes": 80,  "optionnel": true}
+  }
+]
