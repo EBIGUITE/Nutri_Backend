@@ -9,16 +9,13 @@ class Recommendation(models.Model):
         ('alerte',  'Alerte'),
     ]
 
-    SOURCE_CHOICES = [
-        ('ia',      'Assistant IA'),
-        ('medecin', 'Médecin'),
-    ]
+    
 
     user    = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='recommandations')
     message = models.TextField()
     date    = models.DateTimeField(auto_now_add=True)
     type    = models.CharField(max_length=10, choices=TYPE_CHOICES, default='conseil')
-    source  = models.CharField(max_length=10, choices=SOURCE_CHOICES, default='ia')
+    source  = models.CharField(max_length=10, default='ia')
 
     class Meta:
         ordering = ['-date']
@@ -32,5 +29,4 @@ class Recommendation(models.Model):
             "message": self.message,
             "date": str(self.date),
             "type": self.type,
-            "source": self.source,
         }

@@ -18,7 +18,7 @@ class ChatMessage(models.Model):
         ordering = ['created_at']
 
     def __str__(self):
-        return f"[{self.role}] {self.user.prenom} - {self.created_at}"
+        return f"[{self.role}] {self.user.nom} - {self.created_at}"
 
     def serialize(self):
         return {

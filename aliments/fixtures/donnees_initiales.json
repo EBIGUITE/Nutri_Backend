@@ -57,6 +57,17 @@
   },
   {
     "model": "aliments.ingredient",
+    "pk": 6,
+    "fields": {
+      "nom": "Oignon",
+      "calories": 40,
+      "proteines": 1.1,
+      "glucides": 9.0,
+      "lipides": 0.1
+    }
+  },
+  {
+    "model": "aliments.ingredient",
     "pk": 7,
     "fields": {
       "nom": "Feuilles d'eru",
@@ -233,6 +244,17 @@
   },
   {
     "model": "aliments.ingredient",
+    "pk": 19,
+    "fields": {
+      "nom": "Tomate",
+      "calories": 18,
+      "proteines": 0.9,
+      "glucides": 3.9,
+      "lipides": 0.2
+    }
+  },
+  {
+    "model": "aliments.ingredient",
     "pk": 25,
     "fields": {
       "nom": "Noix de palme",
@@ -248,7 +270,8 @@
     "pk": 1,
     "fields": {
       "nom": "Ndolé",
-      "categorie": "plat_principal",
+      "categorie": "dîner",
+      "description": "Plat traditionnel à base de feuilles de ndolé avec arachides et huile de palme",
       "portion_standard": 300,
       "calories_par_100g": 0,
       "proteines_par_100g": 0,
@@ -268,7 +291,8 @@
     "pk": 2,
     "fields": {
       "nom": "Eru",
-      "categorie": "plat_principal",
+      "categorie": "dîner",
+      "description": "Plat à base de feuilles d'eru avec waterleaf et huile de palme",
       "portion_standard": 250,
       "calories_par_100g": 0,
       "proteines_par_100g": 0,
@@ -288,7 +312,8 @@
     "pk": 3,
     "fields": {
       "nom": "Sanga",
-      "categorie": "plat_principal",
+      "categorie": "dîner",
+      "description": "Mélange de maïs concassé et haricots rouges avec sauce",
       "portion_standard": 300,
       "calories_par_100g": 0,
       "proteines_par_100g": 0,
@@ -309,6 +334,7 @@
     "fields": {
       "nom": "Bouillie de mil",
       "categorie": "boisson",
+      "description": "Boisson énergétique traditionnelle à base de farine de mil",
       "portion_standard": 250,
       "calories_par_100g": 0,
       "proteines_par_100g": 0,
@@ -328,7 +354,7 @@
     "pk": 5,
     "fields": {
       "nom": "Mbanga soup",
-      "categorie": "sauce",
+      "categorie": "dîner",
       "description": "Soupe riche à base de noix de palme avec viande ou poisson",
       "portion_standard": 250,
       "calories_par_100g": 0,
@@ -349,7 +375,7 @@
     "pk": 6,
     "fields": {
       "nom": "Sauce gombo",
-      "categorie": "sauce",
+      "categorie": "dîner",
       "description": "Sauce à base de gombo, tomate et viande ou poisson",
       "portion_standard": 200,
       "calories_par_100g": 0,
@@ -370,7 +396,8 @@
     "pk": 7,
     "fields": {
       "nom": "Feuilles de manioc",
-      "categorie": "plat_principal",
+      "categorie": "dîner",
+      "description": "Feuilles de manioc cuites avec sauce et poisson",
       "portion_standard": 250,
       "calories_par_100g": 0,
       "proteines_par_100g": 0,

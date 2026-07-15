@@ -7,11 +7,7 @@ class Ingredient(models.Model):
     """
     nom            = models.CharField(max_length=200)
     #nom_alternatif = models.CharField(max_length=200, blank=True)
-    calories       = models.FloatField(default=0)
-    proteines      = models.FloatField(default=0)
-    glucides       = models.FloatField(default=0)
-    lipides        = models.FloatField(default=0)
-    #fibres         = models.FloatField(default=0)
+    #visible = models.BooleanField(default=True)
 
     class Meta:
         ordering = ['nom']
@@ -23,11 +19,6 @@ class Ingredient(models.Model):
         return {
             "id":        self.id,
             "nom":       self.nom,
-            "calories":  self.calories,
-            "proteines": self.proteines,
-            "glucides":  self.glucides,
-            "lipides":   self.lipides,
-            #"fibres":    self.fibres,
         }
 
 
@@ -38,10 +29,8 @@ class RecetteLocale(models.Model):
     CATEGORIE_CHOICES = [
         ('petit déjeuner', 'Petit déjeuner'),
         ('dîner',          'Dîner'),
-        ('souper',       'Souper'),
         ('déjeuner', 'Déjeuner'),
-        ('boisson',        'Boisson'),
-        ('dessert',        'Dessert'),
+        ('Collation',        'Collation'),
     ]
 
     nom                   = models.CharField(max_length=200)
@@ -52,60 +41,34 @@ class RecetteLocale(models.Model):
                             )
     #region                = models.CharField(max_length=200, blank=True)
     description           = models.TextField(blank=True)
-    portion_standard      = models.FloatField(
-                                default=300,
-                                help_text="Portion standard en grammes"
-                            )
-
-    # Calculés automatiquement depuis les ingrédients
-    calories_par_100g     = models.FloatField(default=0)
-    proteines_par_100g    = models.FloatField(default=0)
-    glucides_par_100g     = models.FloatField(default=0)
-    lipides_par_100g      = models.FloatField(default=0)
+    portion_standard      = models.FloatField(default=300, help_text="Portion standard en grammes")
+    image                 = models.CharField(max_length=255, blank=True, null=True, help_text="Chemin de l'image (asset frontend)")
+   
 
     # Recommandations médicales
     bon_pour_diabete      = models.BooleanField(default=True)
     bon_pour_hypertension = models.BooleanField(default=True)
     bon_pour_obesite      = models.BooleanField(default=True)
-    conseil_medical       = models.TextField(blank=True)
+    #conseil_medical       = models.TextField(blank=True)
     conseil_diabete       = models.TextField(blank=True)
     conseil_hypertension  = models.TextField(blank=True)
-    conseil_obesite       = models.TextField(blank=True)
-
+    conseil_obesite       = models.TextField(blank=True)    
+    # Recettes alternatives (pour les cas déconseillés)
+    alternatives          = models.ManyToManyField(
+                                'self',
+                                symmetrical=False,
+                                blank=True,
+                                related_name='alternatives_de',
+                                help_text="Recettes alternatives recommandées"
+                            )
     created_at            = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['nom']
 
-    def calculer_nutrition(self):
-        """
-        Calcule les valeurs nutritionnelles automatiquement
-        depuis les ingrédients de la recette
-        """
-        total_poids    = 0
-        total_calories = 0
-        total_prot     = 0
-        total_gluc     = 0
-        total_lip      = 0
-
-        for item in self.ingredients_recette.all():
-            poids           = item.quantite_grammes
-            facteur         = poids / 100
-            total_poids    += poids
-            total_calories += item.ingredient.calories  * facteur
-            total_prot     += item.ingredient.proteines * facteur
-            total_gluc     += item.ingredient.glucides  * facteur
-            total_lip      += item.ingredient.lipides   * facteur
-
-        if total_poids > 0:
-            self.calories_par_100g  = round(total_calories / total_poids * 100, 1)
-            self.proteines_par_100g = round(total_prot     / total_poids * 100, 1)
-            self.glucides_par_100g  = round(total_gluc     / total_poids * 100, 1)
-            self.lipides_par_100g   = round(total_lip      / total_poids * 100, 1)
-            self.save()
 
     def __str__(self):
-        return f"{self.nom} ({self.region})"
+        return f"{self.nom} ({self.categorie})"
 
     def serialize(self, quantite=None):
         if quantite is None:
@@ -119,21 +82,10 @@ class RecetteLocale(models.Model):
             #"region":           self.region,
             "description":      self.description,
             "portion_standard": self.portion_standard,
-            "nutrition": {
-                "calories":  round(self.calories_par_100g  * facteur, 1),
-                "proteines": round(self.proteines_par_100g * facteur, 1),
-                "glucides":  round(self.glucides_par_100g  * facteur, 1),
-                "lipides":   round(self.lipides_par_100g   * facteur, 1),
-            },
-            "conseil_medical":       self.conseil_medical,
-            "conseil_diabete":       self.conseil_diabete,
-            "conseil_hypertension":  self.conseil_hypertension,
-            "conseil_obesite":       self.conseil_obesite,
-            "bon_pour_diabete":      self.bon_pour_diabete,
-            "bon_pour_hypertension": self.bon_pour_hypertension,
-            "bon_pour_obesite":      self.bon_pour_obesite,
-            "ingredients": [
-                i.serialize() for i in self.ingredients_recette.all()
+            "image":            self.image,
+            
+            "alternatives": [
+                alt.id for alt in self.alternatives.all()
             ],
         }
 
@@ -151,22 +103,8 @@ class IngredientRecette(models.Model):
                            Ingredient,
                            on_delete=models.CASCADE
                        )
-    quantite_grammes = models.FloatField(
-                           help_text="Quantité en grammes pour la recette"
-                       )
-    optionnel        = models.BooleanField(default=False)
 
     def __str__(self):
-        return f"{self.ingredient.nom} - {self.quantite_grammes}g"
+        return f"{self.ingredient.nom}"
 
-    def serialize(self):
-        facteur = self.quantite_grammes / 100
-        return {
-            "nom":              self.ingredient.nom,
-            "quantite_grammes": self.quantite_grammes,
-            "optionnel":        self.optionnel,
-            "calories":         round(self.ingredient.calories  * facteur, 1),
-            "proteines":        round(self.ingredient.proteines * facteur, 1),
-            "glucides":         round(self.ingredient.glucides  * facteur, 1),
-            "lipides":          round(self.ingredient.lipides   * facteur, 1),
-        }
+    
