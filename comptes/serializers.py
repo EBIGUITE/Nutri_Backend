@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import User, Doctor
+from .models import User
 
 
 class UserRegisterSerializer(serializers.ModelSerializer):
@@ -8,7 +8,7 @@ class UserRegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model  = User
         fields = [
-            'email', 'password', 'nom', 'prenom',
+            'email', 'password', 'nom',
             'age', 'taille', 'poids', 'genre',
             'pathologie', 'description', 'allergies',
         ]
@@ -27,36 +27,9 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model  = User
         fields = [
-            'id', 'email', 'nom', 'prenom',
+            'id', 'email', 'nom',
             'age', 'taille', 'poids', 'genre',
             'pathologie', 'description', 'allergies',
             'profile_picture', 'created_at',
-        ]
-        read_only_fields = ['id', 'email', 'created_at']
-
-
-class DoctorRegisterSerializer(serializers.ModelSerializer):
-    """Serializer pour l'inscription d'un médecin"""
-
-    class Meta:
-        model  = Doctor
-        fields = [
-            'email', 'password', 'nom',
-            'prenom',
-        ]
-
-    def create(self, validated_data):
-        doctor = Doctor(**validated_data)
-        doctor.save()
-        return doctor
-
-
-class DoctorSerializer(serializers.ModelSerializer):
-    """Serializer pour afficher le profil d'un médecin"""
-
-    class Meta:
-        model  = Doctor
-        fields = [
-            'id', 'email', 'nom', 'prenom', 'created_at',
         ]
         read_only_fields = ['id', 'email', 'created_at']

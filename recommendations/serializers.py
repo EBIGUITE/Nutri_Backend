@@ -8,6 +8,6 @@ class RecommendationSerializer(serializers.ModelSerializer):
         model  = Recommendation
         fields = [
             'id', 'message', 'date',
-            'type', 'source',
+            'type',
         ]
         read_only_fields = ['id', 'date']

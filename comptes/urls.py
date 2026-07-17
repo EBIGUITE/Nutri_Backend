@@ -4,9 +4,6 @@ from .views import (
     UserRegisterView,
     UserLoginView,
     UserProfileView,
-    DoctorRegisterView,
-    DoctorLoginView,
-    DoctorPatientListView,
 )
 
 urlpatterns = [
@@ -16,8 +13,4 @@ urlpatterns = [
     path('patient/profil/',      UserProfileView.as_view(),     name='patient-profil'),
     path('token/refresh/',       TokenRefreshView.as_view(),    name='token-refresh'),
 
-    # Médecin
-    path('medecin/inscription/', DoctorRegisterView.as_view(),  name='medecin-inscription'),
-    path('medecin/connexion/',   DoctorLoginView.as_view(),     name='medecin-connexion'),
-    path('medecin/<int:doctor_id>/patients/', DoctorPatientListView.as_view(), name='medecin-patients'),
 ]

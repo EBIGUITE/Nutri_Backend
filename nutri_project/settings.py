@@ -28,7 +28,7 @@ SECRET_KEY = 'django-insecure-$@fyl)11a$v@73@v2-pnz$^lef_g_pkv6#gladf8xenr3rw7=6
 DEBUG = True
 
 #ALLOWED_HOSTS = []
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1','*']
 
 
 # Application definition
@@ -141,6 +141,7 @@ else:
 GROQ_API_KEY = config('GROQ_API_KEY')
 #Api nutritionnel
 
+CORS_ALLOW_ALL_ORIGINS = True
 
 
 # ─── JWT (tokens d'authentification) ──────────────────────

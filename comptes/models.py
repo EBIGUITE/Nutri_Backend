@@ -43,7 +43,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     email      = models.EmailField(unique=True)
     password   = models.CharField(max_length=200)
     nom        = models.CharField(max_length=100)
-    prenom     = models.CharField(max_length=100)
     age        = models.PositiveIntegerField(null=True, blank=True)
     taille     = models.FloatField(null=True, blank=True, help_text="En cm")
     poids      = models.FloatField(null=True, blank=True, help_text="En kg")
@@ -69,58 +68,25 @@ class User(AbstractBaseUser, PermissionsMixin):
                       )
     created_at = models.DateTimeField(auto_now_add=True)
     is_active  = models.BooleanField(default=True)
-    is_staff   = models.BooleanField(default=False)  # ← manquait
+    is_staff   = models.BooleanField(default=False)
 
     objects = UserManager()
 
     USERNAME_FIELD  = 'email'
-    REQUIRED_FIELDS = ['nom', 'prenom']
+    REQUIRED_FIELDS = ['nom']
 
     def __str__(self):
-        return f"{self.prenom} {self.nom} ({self.email})"
+        return f"{self.nom} ({self.email})"
 
     def serialize(self):
         return {
             "id":         self.id,
             "email":      self.email,
             "nom":        self.nom,
-            "prenom":     self.prenom,
             "age":        self.age,
             "taille":     self.taille,
             "poids":      self.poids,
             "genre":      self.genre,
             "pathologie": self.pathologie,
             "allergies":  self.allergies,
-        }
-
-
-#Médecin 
-class Doctor(models.Model):
-
-    
-
-    nom        = models.CharField(max_length=100)
-    prenom     = models.CharField(max_length=100)
-    email      = models.EmailField(unique=True)
-    password   = models.CharField(max_length=200)
-    
-    # Un médecin suit plusieurs patients
-    # Un patient peut avoir plusieurs médecins
-    patients = models.ManyToManyField(
-        User,
-        related_name='doctors',
-        blank=True
-    )
-
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"Dr. {self.prenom} {self.nom}"
-
-    def serialize(self):
-        return {
-            "id":        self.id,
-            "nom":       self.nom,
-            "prenom":    self.prenom,
-            "email":     self.email,
         }

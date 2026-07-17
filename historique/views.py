@@ -2,35 +2,47 @@ from django.shortcuts import render
 from rest_framework import status, permissions
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from .models import SuiviNutritionnel, RepasHistory
+from .models import JourneeHistory
+from repas.models import Journee
+from django.utils import timezone
+from datetime import timedelta
 
 
 class SuiviNutritionnelView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
-        """Récupère le suivi nutritionnel du patient connecté"""
-        suivis = SuiviNutritionnel.objects.filter(
-            user=request.user
+        aujourd_hui = timezone.now().date()
+        
+        # Trouve le lundi de la semaine en cours
+        lundi = aujourd_hui - timedelta(days=aujourd_hui.weekday())
+        # Trouve le dimanche de la semaine en cours
+        dimanche = lundi + timedelta(days=6)
+
+        journees = Journee.objects.filter(
+            user=request.user,
+            date__gte=lundi,
+            date__lte=dimanche,
         ).order_by('-date')
+
         return Response(
-            [s.serialize() for s in suivis],
+            [j.serialize() for j in journees],
             status=status.HTTP_200_OK
         )
 
 
-class RepasHistoryView(APIView):
+class JourneeHistoryView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
-        """Récupère l'historique des repas du patient connecté"""
-        historique = RepasHistory.objects.filter(
+        """Récupère l'historique des consultations de journées du patient connecté"""
+        historique = JourneeHistory.objects.filter(
             user=request.user
         ).order_by('-consulte_le')
 
         if not historique.exists():
             return Response(
-                {"message": "Aucun repas consulté récemment."},
+                {"message": "Aucune journée consultée récemment."},
                 status=status.HTTP_200_OK
             )
         return Response(

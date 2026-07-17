@@ -13,7 +13,7 @@ def construire_contexte_patient(user):
     particulièrement camerounaise. Tu aides des patients atteints de maladies chroniques.
     
     Informations du patient :
-    - Nom : {user.prenom} {user.nom}
+    - Nom : {user.nom}
     - Âge : {user.age} ans
     - Poids : {user.poids} kg
     - Taille : {user.taille} cm

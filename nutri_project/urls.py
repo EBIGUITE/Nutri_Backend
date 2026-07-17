@@ -24,4 +24,5 @@ urlpatterns = [
     path('api/historique/',       include('historique.urls')),
     path('api/recommandations/', include('recommendations.urls')),
     path('api/chat/',            include('chat.urls')),
+    path('api/aliments/', include('aliments.urls')),
 ]

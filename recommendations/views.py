@@ -17,17 +17,6 @@ class RecommendationListView(APIView):
             status=status.HTTP_200_OK
         )
 
-    def post(self, request):
-        """Crée une recommandation (utilisé par le médecin)"""
-        serializer = RecommendationSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save(user=request.user)
-            return Response(
-                serializer.data,
-                status=status.HTTP_201_CREATED
-            )
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 #class RecommendationMarkReadView(APIView):
     #permission_classes = [permissions.IsAuthenticated]

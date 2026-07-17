@@ -1,7 +1,7 @@
 from django.urls import path
-from .views import SuiviNutritionnelView, RepasHistoryView
+from .views import SuiviNutritionnelView, JourneeHistoryView
 
 urlpatterns = [
     path('suivi/',      SuiviNutritionnelView.as_view(), name='suivi'),
-    path('historique/', RepasHistoryView.as_view(),         name='historique'),
+    path('historique/', JourneeHistoryView.as_view(),    name='historique'),
 ]
